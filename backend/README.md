@@ -6,11 +6,10 @@
 
 Rules implemented in this slice are grounded in the local PDFs:
 
-- `UN-Adventures_Core-rules_EN_Light.pdf`: setup, movement, maneuver draw/exhaustion, scheme, attack legality, combat timing, hand limit, defeat, and simultaneous hero defeat.
-- `UM-M-BaB-Rulebook.pdf`: Spider-Man `Spidey-Sense`, She-Hulk `Just Throw Something`, and the rulebook-example cards included in the demo content.
+- `rules/UN-Adventures_Core-rules_EN_Light.pdf`: setup, movement, maneuver draw/exhaustion, scheme, attack legality, combat timing, hand limit, defeat, and simultaneous hero defeat.
+- `rules/brains-and-brown/UM-M-BaB-Rulebook.pdf`: Spider-Man `Spidey-Sense`, She-Hulk `Just Throw Something`, and the rulebook-example cards included in the demo content.
 
 Current non-goals:
-
 - session server and transports
 - full official decklists
 - battlefield items

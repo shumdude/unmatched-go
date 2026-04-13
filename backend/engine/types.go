@@ -61,12 +61,21 @@ type Catalog struct {
 }
 
 type HeroDefinition struct {
+	ID         string               `json:"id"`
+	Name       string               `json:"name"`
+	AttackType AttackType           `json:"attackType"`
+	Move       int                  `json:"move"`
+	Health     int                  `json:"health"`
+	Ability    string               `json:"ability"`
+	Sidekicks  []SidekickDefinition `json:"sidekicks,omitempty"`
+}
+
+type SidekickDefinition struct {
 	ID         string     `json:"id"`
 	Name       string     `json:"name"`
 	AttackType AttackType `json:"attackType"`
-	Move       int        `json:"move"`
 	Health     int        `json:"health"`
-	Ability    string     `json:"ability"`
+	Count      int        `json:"count,omitempty"`
 }
 
 type CardDefinition struct {
@@ -139,17 +148,18 @@ type PlayerState struct {
 }
 
 type FighterState struct {
-	ID         string     `json:"id"`
-	PlayerID   string     `json:"playerId"`
-	HeroID     string     `json:"heroId"`
-	Name       string     `json:"name"`
-	IsHero     bool       `json:"isHero"`
-	AttackType AttackType `json:"attackType"`
-	Move       int        `json:"move"`
-	Health     int        `json:"health"`
-	MaxHealth  int        `json:"maxHealth"`
-	Position   string     `json:"position"`
-	Defeated   bool       `json:"defeated"`
+	ID          string     `json:"id"`
+	PlayerID    string     `json:"playerId"`
+	HeroID      string     `json:"heroId"`
+	CharacterID string     `json:"characterId"`
+	Name        string     `json:"name"`
+	IsHero      bool       `json:"isHero"`
+	AttackType  AttackType `json:"attackType"`
+	Move        int        `json:"move"`
+	Health      int        `json:"health"`
+	MaxHealth   int        `json:"maxHealth"`
+	Position    string     `json:"position"`
+	Defeated    bool       `json:"defeated"`
 }
 
 type TurnState struct {

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math/rand"
 	"slices"
+	"sort"
 )
 
 type Engine struct {
@@ -64,24 +65,29 @@ func (e *Engine) CreateMatch(req CreateMatchRequest) (MatchState, error) {
 			})
 		}
 		fighterID := fmt.Sprintf("%s-hero", setup.ID)
-		state.Players[setup.ID] = PlayerState{
+		player := PlayerState{
 			ID:            setup.ID,
 			HeroID:        setup.HeroID,
 			HeroFighterID: fighterID,
 			Deck:          deckCopy,
 			FighterIDs:    []string{fighterID},
 		}
+		state.Players[setup.ID] = player
 		state.Fighters[fighterID] = FighterState{
-			ID:         fighterID,
-			PlayerID:   setup.ID,
-			HeroID:     hero.ID,
-			Name:       hero.Name,
-			IsHero:     true,
-			AttackType: hero.AttackType,
-			Move:       hero.Move,
-			Health:     hero.Health,
-			MaxHealth:  hero.Health,
-			Position:   battlefield.StartingSpaces[index],
+			ID:          fighterID,
+			PlayerID:    setup.ID,
+			HeroID:      hero.ID,
+			CharacterID: hero.ID,
+			Name:        hero.Name,
+			IsHero:      true,
+			AttackType:  hero.AttackType,
+			Move:        hero.Move,
+			Health:      hero.Health,
+			MaxHealth:   hero.Health,
+			Position:    battlefield.StartingSpaces[index],
+		}
+		if err := e.addSidekicks(&state, setup.ID, hero, battlefield.StartingSpaces[index]); err != nil {
+			return MatchState{}, err
 		}
 	}
 	e.appendEvent(&state, "match_created", "", map[string]any{
@@ -130,6 +136,93 @@ func (e *Engine) GetPublicState(state MatchState, viewerPlayerID string) PublicS
 		WinnerPlayerID: state.WinnerPlayerID,
 		EventLog:       sanitizePublicEvents(state, viewerPlayerID),
 	}
+}
+
+func (e *Engine) addSidekicks(state *MatchState, playerID string, hero HeroDefinition, heroSpaceID string) error {
+	if len(hero.Sidekicks) == 0 {
+		return nil
+	}
+	player := state.Players[playerID]
+	placements, err := e.sidekickSetupSpaces(*state, heroSpaceID, hero.Sidekicks)
+	if err != nil {
+		return err
+	}
+	placementIndex := 0
+	for _, sidekick := range hero.Sidekicks {
+		count := sidekick.Count
+		if count <= 0 {
+			count = 1
+		}
+		for copyIndex := 0; copyIndex < count; copyIndex++ {
+			fighterID := fmt.Sprintf("%s-%s", playerID, sidekick.ID)
+			if count > 1 {
+				fighterID = fmt.Sprintf("%s-%s-%d", playerID, sidekick.ID, copyIndex+1)
+			}
+			state.Fighters[fighterID] = FighterState{
+				ID:          fighterID,
+				PlayerID:    playerID,
+				HeroID:      hero.ID,
+				CharacterID: sidekick.ID,
+				Name:        sidekick.Name,
+				IsHero:      false,
+				AttackType:  sidekick.AttackType,
+				Move:        hero.Move,
+				Health:      sidekick.Health,
+				MaxHealth:   sidekick.Health,
+				Position:    placements[placementIndex],
+			}
+			player.FighterIDs = append(player.FighterIDs, fighterID)
+			placementIndex++
+		}
+	}
+	state.Players[playerID] = player
+	return nil
+}
+
+func (e *Engine) sidekickSetupSpaces(state MatchState, heroSpaceID string, sidekicks []SidekickDefinition) ([]string, error) {
+	required := 0
+	for _, sidekick := range sidekicks {
+		count := sidekick.Count
+		if count <= 0 {
+			count = 1
+		}
+		required += count
+	}
+	if required == 0 {
+		return nil, nil
+	}
+	candidates := e.emptySpaces(state, func(spaceID string) bool {
+		return spaceID != heroSpaceID && e.shareZone(state, heroSpaceID, spaceID)
+	})
+	if len(candidates) < required {
+		fallback := e.emptySpaces(state, func(spaceID string) bool {
+			return spaceID != heroSpaceID && !slices.Contains(candidates, spaceID)
+		})
+		candidates = append(candidates, fallback...)
+	}
+	if len(candidates) < required {
+		return nil, fmt.Errorf("not enough open spaces to place %d sidekick(s)", required)
+	}
+	return candidates[:required], nil
+}
+
+func (e *Engine) emptySpaces(state MatchState, include func(spaceID string) bool) []string {
+	spaceIDs := make([]string, 0, len(state.Battlefield.Spaces))
+	for spaceID := range state.Battlefield.Spaces {
+		spaceIDs = append(spaceIDs, spaceID)
+	}
+	sort.Strings(spaceIDs)
+	available := make([]string, 0, len(spaceIDs))
+	for _, spaceID := range spaceIDs {
+		if include != nil && !include(spaceID) {
+			continue
+		}
+		if e.fighterAtSpace(state, spaceID) != nil {
+			continue
+		}
+		available = append(available, spaceID)
+	}
+	return available
 }
 
 func (e *Engine) ListAvailableActions(state MatchState, playerID string) []ActionOption {
@@ -737,36 +830,44 @@ func (e *Engine) listMainActions(state MatchState, playerID string) []ActionOpti
 		Description: "take a maneuver action",
 		Action:      PlayerAction{Kind: ActionKindManeuver},
 	}}
+	activeFighters := e.liveFightersForPlayer(state, playerID)
+	targets := e.liveOpposingFighters(state, playerID)
 	for _, cardID := range player.Hand {
 		card := e.catalog.Cards[cardID]
 		switch card.Type {
 		case CardTypeScheme:
-			options = append(options, ActionOption{
-				Description: fmt.Sprintf("play scheme %s", card.Name),
-				Action: PlayerAction{
-					Kind:      ActionKindScheme,
-					FighterID: player.HeroFighterID,
-					CardID:    cardID,
-				},
-			})
-		case CardTypeAttack, CardTypeVersatile:
-			attacker := state.Fighters[player.HeroFighterID]
-			for _, fighter := range state.Fighters {
-				if fighter.PlayerID == playerID || fighter.Defeated {
-					continue
-				}
-				if !e.isValidTarget(state, attacker, fighter) {
+			for _, fighter := range activeFighters {
+				if !e.cardAllowedForFighter(card, fighter) {
 					continue
 				}
 				options = append(options, ActionOption{
-					Description: fmt.Sprintf("attack %s with %s", fighter.Name, card.Name),
+					Description: fmt.Sprintf("play scheme %s with %s", card.Name, fighter.Name),
 					Action: PlayerAction{
-						Kind:            ActionKindAttack,
-						FighterID:       attacker.ID,
-						CardID:          cardID,
-						TargetFighterID: fighter.ID,
+						Kind:      ActionKindScheme,
+						FighterID: fighter.ID,
+						CardID:    cardID,
 					},
 				})
+			}
+		case CardTypeAttack, CardTypeVersatile:
+			for _, attacker := range activeFighters {
+				if !e.cardAllowedForFighter(card, attacker) {
+					continue
+				}
+				for _, fighter := range targets {
+					if !e.isValidTarget(state, attacker, fighter) {
+						continue
+					}
+					options = append(options, ActionOption{
+						Description: fmt.Sprintf("attack %s with %s using %s", fighter.Name, card.Name, attacker.Name),
+						Action: PlayerAction{
+							Kind:            ActionKindAttack,
+							FighterID:       attacker.ID,
+							CardID:          cardID,
+							TargetFighterID: fighter.ID,
+						},
+					})
+				}
 			}
 		}
 	}
@@ -885,7 +986,10 @@ func (e *Engine) nextRandomIndex(state *MatchState, limit int) int {
 }
 
 func (e *Engine) cardAllowedForFighter(card CardDefinition, fighter FighterState) bool {
-	return slices.Contains(card.AllowedFighters, fighter.HeroID)
+	if len(card.AllowedFighters) == 0 {
+		return false
+	}
+	return slices.Contains(card.AllowedFighters, "any") || slices.Contains(card.AllowedFighters, fighter.CharacterID)
 }
 
 func (e *Engine) isValidTarget(state MatchState, attacker, defender FighterState) bool {
@@ -919,12 +1023,46 @@ func (e *Engine) shareZone(state MatchState, left, right string) bool {
 
 func (e *Engine) fightersInZone(state MatchState, origin string) []FighterState {
 	fighters := make([]FighterState, 0, len(state.Fighters))
-	for _, fighter := range state.Fighters {
+	for _, fighter := range e.orderedFighters(state) {
 		if fighter.Defeated {
 			continue
 		}
 		if e.shareZone(state, origin, fighter.Position) {
 			fighters = append(fighters, fighter)
+		}
+	}
+	return fighters
+}
+
+func (e *Engine) liveFightersForPlayer(state MatchState, playerID string) []FighterState {
+	fighters := make([]FighterState, 0, len(state.Players[playerID].FighterIDs))
+	for _, fighterID := range state.Players[playerID].FighterIDs {
+		fighter := state.Fighters[fighterID]
+		if fighter.Defeated {
+			continue
+		}
+		fighters = append(fighters, fighter)
+	}
+	return fighters
+}
+
+func (e *Engine) liveOpposingFighters(state MatchState, playerID string) []FighterState {
+	fighters := make([]FighterState, 0, len(state.Fighters))
+	for _, candidatePlayerID := range state.PlayerOrder {
+		if candidatePlayerID == playerID {
+			continue
+		}
+		fighters = append(fighters, e.liveFightersForPlayer(state, candidatePlayerID)...)
+	}
+	return fighters
+}
+
+func (e *Engine) orderedFighters(state MatchState) []FighterState {
+	fighters := make([]FighterState, 0, len(state.Fighters))
+	for _, playerID := range state.PlayerOrder {
+		player := state.Players[playerID]
+		for _, fighterID := range player.FighterIDs {
+			fighters = append(fighters, state.Fighters[fighterID])
 		}
 	}
 	return fighters

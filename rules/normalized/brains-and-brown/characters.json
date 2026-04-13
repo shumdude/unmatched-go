@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "set_id": "brains-and-brown",
+  "set_name": "Brains and Brawn",
+  "source_files": [
+    "rules/raw/brains-and-brown/characters.json",
+    "rules/raw/brains-and-brown/UM-M-BaB-Rulebook.pdf"
+  ],
+  "status": "normalized_from_raw_not_fully_verified",
+  "characters": [
+    {
+      "id": "spider-man",
+      "name": "Spider-Man",
+      "hero": {
+        "fighter_id": "spider-man",
+        "type": "hero",
+        "health": 15,
+        "move": 3,
+        "attack_type": null
+      },
+      "sidekicks": [],
+      "ability": {
+        "id": "spider-sense",
+        "name": "Spider-Sense",
+        "text": "You know the printed value of every card used to attack Spider-Man."
+      },
+      "deck": {
+        "expected_count": 30,
+        "raw_count_total": 30,
+        "entries": [
+          {
+            "card_id": "spider-man.swinging-kick",
+            "name": "Swinging Kick",
+            "copies": 3,
+            "type": "attack",
+            "printed_value": 6,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "After combat, you may move the opposing fighter up to the amount of combat damage dealt."
+          },
+          {
+            "card_id": "spider-man.thwip",
+            "name": "Thwip!",
+            "copies": 3,
+            "type": "attack",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "After combat, if you win, the opposing fighter may not move during their next turn."
+          },
+          {
+            "card_id": "spider-man.disarming-shot",
+            "name": "Disarming Shot",
+            "copies": 2,
+            "type": "attack",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "After combat, if you win, your opponent discards the card they used in combat."
+          },
+          {
+            "card_id": "spider-man.right-in-the-face",
+            "name": "Right in the Face!",
+            "copies": 2,
+            "type": "versatile",
+            "printed_value": 4,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "Your opponent cannot draw any more cards this turn."
+          },
+          {
+            "card_id": "spider-man.snark",
+            "name": "Snark",
+            "copies": 2,
+            "type": "versatile",
+            "printed_value": 3,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "After combat, if Spider-Man is adjacent to the opposing fighter, draw 1 card."
+          },
+          {
+            "card_id": "spider-man.wall-crawler",
+            "name": "Wall Crawler",
+            "copies": 2,
+            "type": "versatile",
+            "printed_value": 3,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "After combat, place Spider-Man in any space in his zone."
+          },
+          {
+            "card_id": "spider-man.momentous-shift",
+            "name": "Momentous Shift",
+            "copies": 3,
+            "type": "versatile",
+            "printed_value": 3,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "If Spider-Man started this turn in a different space, this card's value is 5 during combat."
+          },
+          {
+            "card_id": "spider-man.spider-sense-tingling",
+            "name": "Spider-Sense Tingling!",
+            "copies": 3,
+            "type": "defense",
+            "printed_value": 3,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "If the attack card has a printed value of 3 or less, ignore all effects on that card."
+          },
+          {
+            "card_id": "spider-man.counter-attack",
+            "name": "Counter-Attack",
+            "copies": 3,
+            "type": "defense",
+            "printed_value": 3,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "After combat, if you win, deal 2 damage to the opposing fighter."
+          },
+          {
+            "card_id": "spider-man.web-shooters",
+            "name": "Web Shooters",
+            "copies": 3,
+            "type": "defense",
+            "printed_value": 3,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "During combat, the attacking fighter cannot deal more than 2 combat damage."
+          },
+          {
+            "card_id": "spider-man.friendly-neighborhood-spider-man",
+            "name": "Friendly Neighborhood Spider-Man",
+            "copies": 2,
+            "type": "scheme",
+            "printed_value": null,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "Recover 3 health and move Spider-Man to any space in his zone."
+          },
+          {
+            "card_id": "spider-man.with-great-power",
+            "name": "With Great Power",
+            "copies": 2,
+            "type": "scheme",
+            "printed_value": null,
+            "boost_value": null,
+            "allowed_fighters": ["spider-man"],
+            "raw_text": "All of Spider-Man's attacks this turn get +1. Draw 1 card and gain 1 additional action."
+          }
+        ]
+      },
+      "validation_notes": [
+        "Attack type is not present in the raw JSON and remains unresolved here.",
+        "BOOST values are not present in the raw JSON and remain null until verified."
+      ]
+    },
+    {
+      "id": "she-hulk",
+      "name": "She-Hulk",
+      "hero": {
+        "fighter_id": "she-hulk",
+        "type": "hero",
+        "health": 20,
+        "move": 2,
+        "attack_type": null
+      },
+      "sidekicks": [],
+      "ability": {
+        "id": "just-throw-something",
+        "name": "Just Throw Something",
+        "text": "At the start of your turn, you may discard a card to deal damage equal to its BOOST value to a fighter in your zone."
+      },
+      "deck": {
+        "expected_count": 30,
+        "raw_count_total": 30,
+        "entries": [
+          {
+            "card_id": "she-hulk.omega-level-threat",
+            "name": "Omega-Level Threat",
+            "copies": 2,
+            "type": "attack",
+            "printed_value": 7,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "You may discard 1 card to give this card +3 value."
+          },
+          {
+            "card_id": "she-hulk.sensational",
+            "name": "Sensational",
+            "copies": 3,
+            "type": "attack",
+            "printed_value": 4,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "After combat, if you win, you may take a card from your discard pile and shuffle it into your deck."
+          },
+          {
+            "card_id": "she-hulk.the-savage-she-hulk",
+            "name": "The Savage She-Hulk",
+            "copies": 2,
+            "type": "attack",
+            "printed_value": 3,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "During combat, you may spend 1 action to make this card's value 9."
+          },
+          {
+            "card_id": "she-hulk.green-energy",
+            "name": "Green Energy",
+            "copies": 3,
+            "type": "versatile",
+            "printed_value": 4,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "After combat, if you win, deal 1 damage to each fighter adjacent to She-Hulk."
+          },
+          {
+            "card_id": "she-hulk.nerve-cluster-strike",
+            "name": "Nerve Cluster Strike",
+            "copies": 3,
+            "type": "attack",
+            "printed_value": 3,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "If She-Hulk is adjacent to the opposing fighter, that fighter cannot leave their space this turn."
+          },
+          {
+            "card_id": "she-hulk.legalese",
+            "name": "Legalese",
+            "copies": 3,
+            "type": "defense",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "If the attacking fighter is adjacent to She-Hulk, they cannot use effects on their card."
+          },
+          {
+            "card_id": "she-hulk.cease-and-desist",
+            "name": "Cease and Desist",
+            "copies": 3,
+            "type": "defense",
+            "printed_value": 1,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "If the attacking fighter has more than 2 cards in hand, reduce the combat damage they deal by 2."
+          },
+          {
+            "card_id": "she-hulk.the-defense-rests",
+            "name": "The Defense Rests",
+            "copies": 2,
+            "type": "defense",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "After combat, if you win, recover 2 health."
+          },
+          {
+            "card_id": "she-hulk.lady-justice",
+            "name": "Lady Justice",
+            "copies": 3,
+            "type": "defense",
+            "printed_value": 0,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "Discard the top card of the opponent's deck and add twice its BOOST value to this card's value."
+          },
+          {
+            "card_id": "she-hulk.jennifer-walters-esq",
+            "name": "Jennifer Walters, Esq.",
+            "copies": 2,
+            "type": "scheme",
+            "printed_value": null,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "Place She-Hulk in a starting space. Draw 1 card."
+          },
+          {
+            "card_id": "she-hulk.leap-toward",
+            "name": "Leap Toward",
+            "copies": 2,
+            "type": "scheme",
+            "printed_value": null,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "Move She-Hulk up to 2 spaces. If she ends adjacent to an opposing fighter, draw 1 card."
+          },
+          {
+            "card_id": "she-hulk.double-jeopardy",
+            "name": "Double Jeopardy",
+            "copies": 2,
+            "type": "scheme",
+            "printed_value": null,
+            "boost_value": null,
+            "allowed_fighters": ["she-hulk"],
+            "raw_text": "Draw 2 cards and recover 2 health."
+          }
+        ]
+      },
+      "validation_notes": [
+        "Attack type is not present in the raw JSON and remains unresolved here.",
+        "BOOST values are not present in the raw JSON and remain null until verified."
+      ]
+    },
+    {
+      "id": "doctor-strange",
+      "name": "Doctor Strange",
+      "hero": {
+        "fighter_id": "doctor-strange",
+        "type": "hero",
+        "health": 14,
+        "move": 2,
+        "attack_type": null
+      },
+      "sidekicks": [
+        {
+          "fighter_id": "wong",
+          "name": "Wong",
+          "type": "sidekick",
+          "health": 6,
+          "attack_type": null
+        }
+      ],
+      "ability": {
+        "id": "dark-pact",
+        "name": "Dark Pact",
+        "text": "After each combat, if Doctor Strange played a card, you may deal 1 damage to him. If you do, put that card on the bottom of your deck and draw 1 card."
+      },
+      "deck": {
+        "expected_count": 30,
+        "raw_count_total": 29,
+        "entries": [
+          {
+            "card_id": "doctor-strange.the-winds-of-watoomb",
+            "name": "The Winds of Watoomb",
+            "copies": 3,
+            "type": "attack",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange"],
+            "raw_text": "During combat, you may blind boost this card up to 2 times."
+          },
+          {
+            "card_id": "doctor-strange.the-rings-of-raggadorr",
+            "name": "The Rings of Raggadorr",
+            "copies": 3,
+            "type": "versatile",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange", "wong"],
+            "raw_text": "After combat, the winning fighter recovers 2 health."
+          },
+          {
+            "card_id": "doctor-strange.bolts-of-balthakk",
+            "name": "Bolts of Balthakk",
+            "copies": 4,
+            "type": "attack",
+            "printed_value": 3,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange"],
+            "raw_text": "During combat, you may blind boost this card. After combat, if you won, gain 1 action."
+          },
+          {
+            "card_id": "doctor-strange.crimson-bands-of-cyttorak",
+            "name": "Crimson Bands of Cyttorak",
+            "copies": 2,
+            "type": "defense",
+            "printed_value": 5,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange"],
+            "raw_text": "If the opposing fighter is adjacent to Doctor Strange, they cannot move this turn."
+          },
+          {
+            "card_id": "doctor-strange.images-of-ikonn",
+            "name": "Images of Ikonn",
+            "copies": 2,
+            "type": "versatile",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange", "wong"],
+            "raw_text": "During combat, if Doctor Strange and Wong are adjacent, this card's value becomes 4."
+          },
+          {
+            "card_id": "doctor-strange.vapors-of-valtorr",
+            "name": "Vapors of Valtorr",
+            "copies": 2,
+            "type": "defense",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange"],
+            "raw_text": "If the attacking fighter is adjacent to Doctor Strange, reduce the combat damage they deal by 2."
+          },
+          {
+            "card_id": "doctor-strange.winds-of-watoomb",
+            "name": "Winds of Watoomb",
+            "copies": 2,
+            "type": "versatile",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange", "wong"],
+            "raw_text": "After combat, move Doctor Strange or Wong up to 2 spaces."
+          },
+          {
+            "card_id": "doctor-strange.the-book-of-vishanti",
+            "name": "The Book of Vishanti",
+            "copies": 2,
+            "type": "scheme",
+            "printed_value": null,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange"],
+            "raw_text": "Draw 3 cards."
+          },
+          {
+            "card_id": "doctor-strange.sanctum-sanctorum",
+            "name": "Sanctum Sanctorum",
+            "copies": 2,
+            "type": "scheme",
+            "printed_value": null,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange"],
+            "raw_text": "Search your deck for a card named Wong or an Invocation and put it into your hand."
+          },
+          {
+            "card_id": "doctor-strange.the-sorcerer-supreme",
+            "name": "The Sorcerer Supreme",
+            "copies": 2,
+            "type": "scheme",
+            "printed_value": null,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange"],
+            "raw_text": "Discard the top card of your deck. If it is an Invocation, you may play it immediately."
+          },
+          {
+            "card_id": "doctor-strange.shield-of-the-seraphim",
+            "name": "Shield of the Seraphim",
+            "copies": 2,
+            "type": "defense",
+            "printed_value": 4,
+            "boost_value": null,
+            "allowed_fighters": ["doctor-strange"],
+            "raw_text": "After combat, if you lost, cancel all effects on the opposing fighter's card."
+          },
+          {
+            "card_id": "doctor-strange.wong",
+            "name": "Wong",
+            "copies": 3,
+            "type": "sidekick_card",
+            "printed_value": 2,
+            "boost_value": null,
+            "allowed_fighters": ["wong"],
+            "raw_text": "If Wong is adjacent to the opposing fighter, deal 1 damage to that fighter and draw 1 card."
+          }
+        ]
+      },
+      "validation_notes": [
+        "Attack types are not present in the raw JSON and remain unresolved here.",
+        "BOOST values are not present in the raw JSON and remain null until verified.",
+        "Raw deck total is 29 while the Brains and Brawn rulebook contents page says Doctor Strange has 30 action cards."
+      ]
+    }
+  ]
+}

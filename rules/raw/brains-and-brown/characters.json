@@ -1,0 +1,283 @@
+{
+    "Spider-Man": {
+        "hero": "Spider-Man",
+        "health": 15,
+        "move": 3,
+        "ability": "Spider-Sense",
+        "ability_text": "You know the printed value of every card used to attack Spider-Man.",
+        "deck": [
+            {
+                "name": "Swinging Kick",
+                "copies": 3,
+                "type": "Attack",
+                "value": 6,
+                "text": "After combat, you may move the opposing fighter up to the amount of combat damage dealt."
+            },
+            {
+                "name": "Thwip!",
+                "copies": 3,
+                "type": "Attack",
+                "value": 2,
+                "text": "After combat, if you win, the opposing fighter may not move during their next turn."
+            },
+            {
+                "name": "Disarming Shot",
+                "copies": 2,
+                "type": "Attack",
+                "value": 2,
+                "text": "After combat, if you win, your opponent discards the card they used in combat."
+            },
+            {
+                "name": "Right in the Face!",
+                "copies": 2,
+                "type": "Versatile",
+                "value": 4,
+                "text": "Your opponent cannot draw any more cards this turn."
+            },
+            {
+                "name": "Snark",
+                "copies": 2,
+                "type": "Versatile",
+                "value": 3,
+                "text": "After combat, if Spider-Man is adjacent to the opposing fighter, draw 1 card."
+            },
+            {
+                "name": "Wall Crawler",
+                "copies": 2,
+                "type": "Versatile",
+                "value": 3,
+                "text": "After combat, place Spider-Man in any space in his zone."
+            },
+            {
+                "name": "Momentous Shift",
+                "copies": 3,
+                "type": "Versatile",
+                "value": 3,
+                "text": "If Spider-Man started this turn in a different space, this card's value is 5 during combat."
+            },
+            {
+                "name": "Spider-Sense Tingling!",
+                "copies": 3,
+                "type": "Defense",
+                "value": 3,
+                "text": "If the attack card has a printed value of 3 or less, ignore all effects on that card."
+            },
+            {
+                "name": "Counter-Attack",
+                "copies": 3,
+                "type": "Defense",
+                "value": 3,
+                "text": "After combat, if you win, deal 2 damage to the opposing fighter."
+            },
+            {
+                "name": "Web Shooters",
+                "copies": 3,
+                "type": "Defense",
+                "value": 3,
+                "text": "During combat, the attacking fighter cannot deal more than 2 combat damage."
+            },
+            {
+                "name": "Friendly Neighborhood Spider-Man",
+                "copies": 2,
+                "type": "Scheme",
+                "value": null,
+                "text": "Recover 3 health and move Spider-Man to any space in his zone."
+            },
+            {
+                "name": "With Great Power",
+                "copies": 2,
+                "type": "Scheme",
+                "value": null,
+                "text": "All of Spider-Man's attacks this turn get +1. Draw 1 card and gain 1 additional action."
+            }
+        ]
+    },
+    "She-Hulk": {
+        "hero": "She-Hulk",
+        "health": 20,
+        "move": 2,
+        "ability": "Just Throw Something",
+        "ability_text": "At the start of your turn, you may discard a card to deal damage equal to its BOOST value to a fighter in your zone.",
+        "deck": [
+            {
+                "name": "Omega-Level Threat",
+                "copies": 2,
+                "type": "Attack",
+                "value": 7,
+                "text": "You may discard 1 card to give this card +3 value."
+            },
+            {
+                "name": "Sensational",
+                "copies": 3,
+                "type": "Attack",
+                "value": 4,
+                "text": "After combat, if you win, you may take a card from your discard pile and shuffle it into your deck."
+            },
+            {
+                "name": "The Savage She-Hulk",
+                "copies": 2,
+                "type": "Attack",
+                "value": 3,
+                "text": "During combat, you may spend 1 action to make this card's value 9."
+            },
+            {
+                "name": "Green Energy",
+                "copies": 3,
+                "type": "Versatile",
+                "value": 4,
+                "text": "After combat, if you win, deal 1 damage to each fighter adjacent to She-Hulk."
+            },
+            {
+                "name": "Nerve Cluster Strike",
+                "copies": 3,
+                "type": "Attack",
+                "value": 3,
+                "text": "If She-Hulk is adjacent to the opposing fighter, that fighter cannot leave their space this turn."
+            },
+            {
+                "name": "Legalese",
+                "copies": 3,
+                "type": "Defense",
+                "value": 2,
+                "text": "If the attacking fighter is adjacent to She-Hulk, they cannot use effects on their card."
+            },
+            {
+                "name": "Cease and Desist",
+                "copies": 3,
+                "type": "Defense",
+                "value": 1,
+                "text": "If the attacking fighter has more than 2 cards in hand, reduce the combat damage they deal by 2."
+            },
+            {
+                "name": "The Defense Rests",
+                "copies": 2,
+                "type": "Defense",
+                "value": 2,
+                "text": "After combat, if you win, recover 2 health."
+            },
+            {
+                "name": "Lady Justice",
+                "copies": 3,
+                "type": "Defense",
+                "value": 0,
+                "text": "Discard the top card of the opponent's deck and add twice its BOOST value to this card's value."
+            },
+            {
+                "name": "Jennifer Walters, Esq.",
+                "copies": 2,
+                "type": "Scheme",
+                "value": null,
+                "text": "Place She-Hulk in a starting space. Draw 1 card."
+            },
+            {
+                "name": "Leap Toward",
+                "copies": 2,
+                "type": "Scheme",
+                "value": null,
+                "text": "Move She-Hulk up to 2 spaces. If she ends adjacent to an opposing fighter, draw 1 card."
+            },
+            {
+                "name": "Double Jeopardy",
+                "copies": 2,
+                "type": "Scheme",
+                "value": null,
+                "text": "Draw 2 cards and recover 2 health."
+            }
+        ]
+    },
+    "Doctor-Strange": {
+        "hero": "Doctor Strange",
+        "sidekick": "Wong",
+        "health": 14,
+        "sidekick_health": 6,
+        "move": 2,
+        "ability": "DARK PACT",
+        "ability_text": "After each combat, if Doctor Strange played a card, you may deal 1 damage to him. If you do, put that card on the bottom of your deck and draw 1 card.",
+        "deck": [
+            {
+                "name": "The Winds of Watoomb",
+                "copies": 3,
+                "type": "Attack",
+                "value": 2,
+                "text": "During combat, you may blind boost this card up to 2 times."
+            },
+            {
+                "name": "The Rings of Raggadorr",
+                "copies": 3,
+                "type": "Versatile",
+                "value": 2,
+                "text": "After combat, the winning fighter recovers 2 health."
+            },
+            {
+                "name": "Bolts of Balthakk",
+                "copies": 4,
+                "type": "Attack",
+                "value": 3,
+                "text": "During combat, you may blind boost this card. After combat, if you won, gain 1 action."
+            },
+            {
+                "name": "Crimson Bands of Cyttorak",
+                "copies": 2,
+                "type": "Defense",
+                "value": 5,
+                "text": "If the opposing fighter is adjacent to Doctor Strange, they cannot move this turn."
+            },
+            {
+                "name": "Images of Ikonn",
+                "copies": 2,
+                "type": "Versatile",
+                "value": 2,
+                "text": "During combat, if Doctor Strange and Wong are adjacent, this card's value becomes 4."
+            },
+            {
+                "name": "Vapors of Valtorr",
+                "copies": 2,
+                "type": "Defense",
+                "value": 2,
+                "text": "If the attacking fighter is adjacent to Doctor Strange, reduce the combat damage they deal by 2."
+            },
+            {
+                "name": "Winds of Watoomb",
+                "copies": 2,
+                "type": "Versatile",
+                "value": 2,
+                "text": "After combat, move Doctor Strange or Wong up to 2 spaces."
+            },
+            {
+                "name": "The Book of Vishanti",
+                "copies": 2,
+                "type": "Scheme",
+                "value": null,
+                "text": "Draw 3 cards."
+            },
+            {
+                "name": "Sanctum Sanctorum",
+                "copies": 2,
+                "type": "Scheme",
+                "value": null,
+                "text": "Search your deck for a card named Wong or an Invocation and put it into your hand."
+            },
+            {
+                "name": "The Sorcerer Supreme",
+                "copies": 2,
+                "type": "Scheme",
+                "value": null,
+                "text": "Discard the top card of your deck. If it is an Invocation, you may play it immediately."
+            },
+            {
+                "name": "Shield of the Seraphim",
+                "copies": 2,
+                "type": "Defense",
+                "value": 4,
+                "text": "After combat, if you lost, cancel all effects on the opposing fighter's card."
+            },
+            {
+                "name": "Wong",
+                "copies": 3,
+                "type": "Sidekick",
+                "value": 2,
+                "text": "If Wong is adjacent to the opposing fighter, deal 1 damage to that fighter and draw 1 card."
+            }
+        ]
+    }
+}
