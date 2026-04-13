@@ -1,0 +1,14 @@
+.env
+
+prompt.md
+agents.md
+task.md
+md-bank/
+
+.gocache/
+
+.codex/
+.vscode/
+.mcp.json
+
+*.pdf
