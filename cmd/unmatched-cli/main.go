@@ -17,9 +17,18 @@ type scriptStep struct {
 
 func main() {
 	scriptPath := flag.String("script", "", "path to a JSON array of scripted actions")
+	catalogPath := flag.String("catalog", "", "optional path to a catalog JSON file; defaults to the embedded demo catalog")
 	flag.Parse()
 
-	rules, err := engine.New(content.DemoCatalog())
+	catalog := content.DemoCatalog()
+	if *catalogPath != "" {
+		loaded, err := content.LoadCatalog(*catalogPath)
+		if err != nil {
+			exitErr(err)
+		}
+		catalog = loaded
+	}
+	rules, err := engine.New(catalog)
 	if err != nil {
 		exitErr(err)
 	}

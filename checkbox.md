@@ -20,11 +20,11 @@ Current status: initial Stage 1 bootstrap only. The prompt is not complete yet.
 - [x] Add a text/CLI simulator entry point under `cmd/unmatched-cli`.
 - [x] Add automated tests for serialization, turn buffs, start-turn ability flow, combat interaction, cleanup discard flow, and hidden-information redaction.
 - [x] Add a normalized content area under `rules/normalized` and normalize the raw Brains and Brawn character file into a machine-friendly schema.
+- [x] Load official content from files instead of relying on the current hardcoded demo catalog.
 
 ## Still Needed From `prompt.md`
 
 - [ ] Run a full standard 2-player Unmatched match with official complete content, not only the current demo slice.
-- [ ] Load official content from files instead of relying on the current hardcoded demo catalog.
 - [ ] Normalize and verify official BOOST values, attack types, allowed fighters, and complete decklists against the official PDFs.
 - [ ] Resolve the current Doctor Strange raw-content mismatch where the imported deck totals 29 cards instead of the expected 30.
 - [ ] Implement Doctor Strange `Dark Pact`.
@@ -34,6 +34,7 @@ Current status: initial Stage 1 bootstrap only. The prompt is not complete yet.
 - [ ] Represent official battlefield item tokens and other set-specific board objects in the game state.
 - [ ] Replace the demo battlefield with official battlefield data and official placement logic.
 - [ ] Add a richer pending-effects / queue / required-choice model for broader card and rules coverage.
+- [ ] Split `engine.go` into smaller focused files; it is too large in its current form.
 - [ ] Add deterministic replay support from snapshots and/or events.
 - [ ] Add explicit save/load and persistence workflows.
 - [ ] Expose the engine through a server-ready API boundary beyond the current in-process package API.

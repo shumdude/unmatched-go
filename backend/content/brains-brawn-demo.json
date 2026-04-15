@@ -1,0 +1,515 @@
+{
+  "id": "brains-brawn-demo",
+  "heroes": {
+    "she-hulk": {
+      "id": "she-hulk",
+      "name": "She-Hulk",
+      "attackType": "melee",
+      "move": 2,
+      "health": 16,
+      "ability": "just_throw_something"
+    },
+    "spider-man": {
+      "id": "spider-man",
+      "name": "Spider-Man",
+      "attackType": "melee",
+      "move": 3,
+      "health": 14,
+      "ability": "spidey_sense"
+    }
+  },
+  "cards": {
+    "she-nerve-cluster-strike-1": {
+      "id": "she-nerve-cluster-strike-1",
+      "name": "Nerve Cluster Strike",
+      "type": "defense",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 3,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "immediately",
+          "handler": "cannot_leave_if_adjacent"
+        }
+      ]
+    },
+    "she-nerve-cluster-strike-2": {
+      "id": "she-nerve-cluster-strike-2",
+      "name": "Nerve Cluster Strike",
+      "type": "defense",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 3,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "immediately",
+          "handler": "cannot_leave_if_adjacent"
+        }
+      ]
+    },
+    "she-nerve-cluster-strike-3": {
+      "id": "she-nerve-cluster-strike-3",
+      "name": "Nerve Cluster Strike",
+      "type": "defense",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 3,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "immediately",
+          "handler": "cannot_leave_if_adjacent"
+        }
+      ]
+    },
+    "she-nerve-cluster-strike-4": {
+      "id": "she-nerve-cluster-strike-4",
+      "name": "Nerve Cluster Strike",
+      "type": "defense",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 3,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "immediately",
+          "handler": "cannot_leave_if_adjacent"
+        }
+      ]
+    },
+    "she-omega-level-threat-1": {
+      "id": "she-omega-level-threat-1",
+      "name": "Omega-Level Threat",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 5,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "discard_random_if_damage_threshold",
+          "value": 2,
+          "threshold": 2
+        }
+      ]
+    },
+    "she-omega-level-threat-2": {
+      "id": "she-omega-level-threat-2",
+      "name": "Omega-Level Threat",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 5,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "discard_random_if_damage_threshold",
+          "value": 2,
+          "threshold": 2
+        }
+      ]
+    },
+    "she-omega-level-threat-3": {
+      "id": "she-omega-level-threat-3",
+      "name": "Omega-Level Threat",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 5,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "discard_random_if_damage_threshold",
+          "value": 2,
+          "threshold": 2
+        }
+      ]
+    },
+    "she-omega-level-threat-4": {
+      "id": "she-omega-level-threat-4",
+      "name": "Omega-Level Threat",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 5,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "discard_random_if_damage_threshold",
+          "value": 2,
+          "threshold": 2
+        }
+      ]
+    },
+    "she-omega-level-threat-5": {
+      "id": "she-omega-level-threat-5",
+      "name": "Omega-Level Threat",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 5,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "discard_random_if_damage_threshold",
+          "value": 2,
+          "threshold": 2
+        }
+      ]
+    },
+    "she-omega-level-threat-6": {
+      "id": "she-omega-level-threat-6",
+      "name": "Omega-Level Threat",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 5,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "discard_random_if_damage_threshold",
+          "value": 2,
+          "threshold": 2
+        }
+      ]
+    },
+    "spider-disarming-shot-1": {
+      "id": "spider-disarming-shot-1",
+      "name": "Disarming Shot",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "draw_cards_equal_combat_damage"
+        }
+      ]
+    },
+    "spider-disarming-shot-2": {
+      "id": "spider-disarming-shot-2",
+      "name": "Disarming Shot",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "draw_cards_equal_combat_damage"
+        }
+      ]
+    },
+    "spider-disarming-shot-3": {
+      "id": "spider-disarming-shot-3",
+      "name": "Disarming Shot",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "draw_cards_equal_combat_damage"
+        }
+      ]
+    },
+    "spider-momentous-shift-1": {
+      "id": "spider-momentous-shift-1",
+      "name": "Momentous Shift",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "value_if_started_elsewhere",
+          "value": 5
+        }
+      ]
+    },
+    "spider-momentous-shift-2": {
+      "id": "spider-momentous-shift-2",
+      "name": "Momentous Shift",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "value_if_started_elsewhere",
+          "value": 5
+        }
+      ]
+    },
+    "spider-momentous-shift-3": {
+      "id": "spider-momentous-shift-3",
+      "name": "Momentous Shift",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "value_if_started_elsewhere",
+          "value": 5
+        }
+      ]
+    },
+    "spider-momentous-shift-4": {
+      "id": "spider-momentous-shift-4",
+      "name": "Momentous Shift",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "value_if_started_elsewhere",
+          "value": 5
+        }
+      ]
+    },
+    "spider-thwip-1": {
+      "id": "spider-thwip-1",
+      "name": "Thwip!",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "move_in_zone_if_won"
+        }
+      ]
+    },
+    "spider-thwip-2": {
+      "id": "spider-thwip-2",
+      "name": "Thwip!",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "move_in_zone_if_won"
+        }
+      ]
+    },
+    "spider-thwip-3": {
+      "id": "spider-thwip-3",
+      "name": "Thwip!",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "move_in_zone_if_won"
+        }
+      ]
+    },
+    "spider-with-great-power-1": {
+      "id": "spider-with-great-power-1",
+      "name": "With Great Power",
+      "type": "scheme",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 0,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "attack_bonus_this_turn",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "gain_actions",
+          "value": 1
+        }
+      ]
+    },
+    "spider-with-great-power-2": {
+      "id": "spider-with-great-power-2",
+      "name": "With Great Power",
+      "type": "scheme",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 0,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "attack_bonus_this_turn",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "gain_actions",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "decks": {
+    "she-hulk": [
+      "she-nerve-cluster-strike-1",
+      "she-omega-level-threat-1",
+      "she-nerve-cluster-strike-2",
+      "she-omega-level-threat-2",
+      "she-nerve-cluster-strike-3",
+      "she-omega-level-threat-3",
+      "she-nerve-cluster-strike-4",
+      "she-omega-level-threat-4",
+      "she-omega-level-threat-5",
+      "she-omega-level-threat-6",
+      "she-omega-level-threat-1",
+      "she-omega-level-threat-2"
+    ],
+    "spider-man": [
+      "spider-thwip-1",
+      "spider-disarming-shot-1",
+      "spider-with-great-power-1",
+      "spider-momentous-shift-1",
+      "spider-thwip-2",
+      "spider-disarming-shot-2",
+      "spider-with-great-power-2",
+      "spider-momentous-shift-2",
+      "spider-thwip-3",
+      "spider-disarming-shot-3",
+      "spider-momentous-shift-3",
+      "spider-momentous-shift-4"
+    ]
+  },
+  "battlefields": {
+    "demo-sanctum": {
+      "id": "demo-sanctum",
+      "name": "Demo Sanctum",
+      "startingSpaces": [
+        "s1",
+        "s3"
+      ],
+      "spaces": {
+        "s1": {
+          "id": "s1",
+          "zones": [
+            "red"
+          ],
+          "adjacent": [
+            "s2"
+          ]
+        },
+        "s2": {
+          "id": "s2",
+          "zones": [
+            "red"
+          ],
+          "adjacent": [
+            "s1",
+            "s3",
+            "s5"
+          ]
+        },
+        "s3": {
+          "id": "s3",
+          "zones": [
+            "red"
+          ],
+          "adjacent": [
+            "s2",
+            "s4"
+          ]
+        },
+        "s4": {
+          "id": "s4",
+          "zones": [
+            "blue"
+          ],
+          "adjacent": [
+            "s3",
+            "s5"
+          ]
+        },
+        "s5": {
+          "id": "s5",
+          "zones": [
+            "blue"
+          ],
+          "adjacent": [
+            "s2",
+            "s4",
+            "s6"
+          ]
+        },
+        "s6": {
+          "id": "s6",
+          "zones": [
+            "blue"
+          ],
+          "adjacent": [
+            "s5"
+          ]
+        }
+      }
+    }
+  }
+}

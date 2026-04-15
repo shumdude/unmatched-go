@@ -1,14 +1,23 @@
 .env
 
 prompt.md
+asked.md
+current_prompt.md
+
 agents.md
+claude.md
 task.md
 md-bank/
 
 .gocache/
+.playwright-mcp/
 
 .codex/
 .vscode/
 .mcp.json
 
 *.pdf
+
+# scrape-heroes output artifacts
+/heroes.json
+/cmd/scrape-heroes/out/
