@@ -1,0 +1,1340 @@
+{
+  "id": "brains-brawn",
+  "heroes": {
+    "doctor-strange": {
+      "id": "doctor-strange",
+      "name": "Doctor Strange",
+      "attackType": "ranged",
+      "move": 2,
+      "health": 14,
+      "ability": "",
+      "sidekicks": [
+        {
+          "id": "wong",
+          "name": "Wong",
+          "attackType": "ranged",
+          "health": 6,
+          "count": 1
+        }
+      ]
+    },
+    "she-hulk": {
+      "id": "she-hulk",
+      "name": "She-Hulk",
+      "attackType": "melee",
+      "move": 2,
+      "health": 20,
+      "ability": "just_throw_something"
+    },
+    "spider-man": {
+      "id": "spider-man",
+      "name": "Spider-Man",
+      "attackType": "melee",
+      "move": 3,
+      "health": 15,
+      "ability": "spidey_sense"
+    }
+  },
+  "cards": {
+    "doctor-strange-bolts-of-balthakk-1": {
+      "id": "doctor-strange-bolts-of-balthakk-1",
+      "name": "Bolts Of Balthakk",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 3
+    },
+    "doctor-strange-bolts-of-balthakk-2": {
+      "id": "doctor-strange-bolts-of-balthakk-2",
+      "name": "Bolts Of Balthakk",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 3
+    },
+    "doctor-strange-bolts-of-balthakk-3": {
+      "id": "doctor-strange-bolts-of-balthakk-3",
+      "name": "Bolts Of Balthakk",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 3
+    },
+    "doctor-strange-bolts-of-balthakk-4": {
+      "id": "doctor-strange-bolts-of-balthakk-4",
+      "name": "Bolts Of Balthakk",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 3
+    },
+    "doctor-strange-cloak-of-levitation-1": {
+      "id": "doctor-strange-cloak-of-levitation-1",
+      "name": "Cloak Of Levitation",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "doctor-strange-cloak-of-levitation-2": {
+      "id": "doctor-strange-cloak-of-levitation-2",
+      "name": "Cloak Of Levitation",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "doctor-strange-eye-of-agamotto-1": {
+      "id": "doctor-strange-eye-of-agamotto-1",
+      "name": "Eye Of Agamotto",
+      "type": "scheme",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 0,
+      "boost": 2
+    },
+    "doctor-strange-eye-of-agamotto-2": {
+      "id": "doctor-strange-eye-of-agamotto-2",
+      "name": "Eye Of Agamotto",
+      "type": "scheme",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 0,
+      "boost": 2
+    },
+    "doctor-strange-feint-1": {
+      "id": "doctor-strange-feint-1",
+      "name": "Feint",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "doctor-strange-feint-2": {
+      "id": "doctor-strange-feint-2",
+      "name": "Feint",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "doctor-strange-master-of-kamar-taj-1": {
+      "id": "doctor-strange-master-of-kamar-taj-1",
+      "name": "Master Of Kamar-Taj",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "doctor-strange-master-of-kamar-taj-2": {
+      "id": "doctor-strange-master-of-kamar-taj-2",
+      "name": "Master Of Kamar-Taj",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "doctor-strange-master-of-kamar-taj-3": {
+      "id": "doctor-strange-master-of-kamar-taj-3",
+      "name": "Master Of Kamar-Taj",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "doctor-strange-no-really-im-a-doctor-1": {
+      "id": "doctor-strange-no-really-im-a-doctor-1",
+      "name": "No Really, I'm A Doctor",
+      "type": "scheme",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 0,
+      "boost": 3
+    },
+    "doctor-strange-no-really-im-a-doctor-2": {
+      "id": "doctor-strange-no-really-im-a-doctor-2",
+      "name": "No Really, I'm A Doctor",
+      "type": "scheme",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 0,
+      "boost": 3
+    },
+    "doctor-strange-seven-suns-of-cinnibus-1": {
+      "id": "doctor-strange-seven-suns-of-cinnibus-1",
+      "name": "Seven Suns Of Cinnibus",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 3,
+      "boost": 2
+    },
+    "doctor-strange-seven-suns-of-cinnibus-2": {
+      "id": "doctor-strange-seven-suns-of-cinnibus-2",
+      "name": "Seven Suns Of Cinnibus",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 3,
+      "boost": 2
+    },
+    "doctor-strange-seven-suns-of-cinnibus-3": {
+      "id": "doctor-strange-seven-suns-of-cinnibus-3",
+      "name": "Seven Suns Of Cinnibus",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 3,
+      "boost": 2
+    },
+    "doctor-strange-steadfast-disciple-1": {
+      "id": "doctor-strange-steadfast-disciple-1",
+      "name": "Steadfast Disciple",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "doctor-strange-steadfast-disciple-2": {
+      "id": "doctor-strange-steadfast-disciple-2",
+      "name": "Steadfast Disciple",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "doctor-strange-steadfast-disciple-3": {
+      "id": "doctor-strange-steadfast-disciple-3",
+      "name": "Steadfast Disciple",
+      "type": "versatile",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "doctor-strange-the-mists-of-munnopor-1": {
+      "id": "doctor-strange-the-mists-of-munnopor-1",
+      "name": "The Mists Of Munnopor",
+      "type": "defense",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "doctor-strange-the-mists-of-munnopor-2": {
+      "id": "doctor-strange-the-mists-of-munnopor-2",
+      "name": "The Mists Of Munnopor",
+      "type": "defense",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "doctor-strange-the-mists-of-munnopor-3": {
+      "id": "doctor-strange-the-mists-of-munnopor-3",
+      "name": "The Mists Of Munnopor",
+      "type": "defense",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "doctor-strange-the-rings-of-raggadorr-1": {
+      "id": "doctor-strange-the-rings-of-raggadorr-1",
+      "name": "The Rings Of Raggadorr",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 4,
+      "boost": 1
+    },
+    "doctor-strange-the-rings-of-raggadorr-2": {
+      "id": "doctor-strange-the-rings-of-raggadorr-2",
+      "name": "The Rings Of Raggadorr",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 4,
+      "boost": 1
+    },
+    "doctor-strange-the-rings-of-raggadorr-3": {
+      "id": "doctor-strange-the-rings-of-raggadorr-3",
+      "name": "The Rings Of Raggadorr",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 4,
+      "boost": 1
+    },
+    "doctor-strange-the-winds-of-watoomb-1": {
+      "id": "doctor-strange-the-winds-of-watoomb-1",
+      "name": "The Winds Of Watoomb",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 4,
+      "boost": 1
+    },
+    "doctor-strange-the-winds-of-watoomb-2": {
+      "id": "doctor-strange-the-winds-of-watoomb-2",
+      "name": "The Winds Of Watoomb",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 4,
+      "boost": 1
+    },
+    "doctor-strange-the-winds-of-watoomb-3": {
+      "id": "doctor-strange-the-winds-of-watoomb-3",
+      "name": "The Winds Of Watoomb",
+      "type": "attack",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 4,
+      "boost": 1
+    },
+    "she-hulk-cease-and-desist-1": {
+      "id": "she-hulk-cease-and-desist-1",
+      "name": "Cease And Desist",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 1,
+      "boost": 2
+    },
+    "she-hulk-cease-and-desist-2": {
+      "id": "she-hulk-cease-and-desist-2",
+      "name": "Cease And Desist",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 1,
+      "boost": 2
+    },
+    "she-hulk-cease-and-desist-3": {
+      "id": "she-hulk-cease-and-desist-3",
+      "name": "Cease And Desist",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 1,
+      "boost": 2
+    },
+    "she-hulk-double-jeopardy-1": {
+      "id": "she-hulk-double-jeopardy-1",
+      "name": "Double Jeopardy",
+      "type": "scheme",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 0,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 2
+        },
+        {
+          "timing": "resolve",
+          "handler": "recover_health",
+          "value": 2
+        }
+      ]
+    },
+    "she-hulk-double-jeopardy-2": {
+      "id": "she-hulk-double-jeopardy-2",
+      "name": "Double Jeopardy",
+      "type": "scheme",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 0,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 2
+        },
+        {
+          "timing": "resolve",
+          "handler": "recover_health",
+          "value": 2
+        }
+      ]
+    },
+    "she-hulk-green-energy-1": {
+      "id": "she-hulk-green-energy-1",
+      "name": "Green Energy",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 4,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "deal_damage_to_adjacent_if_won"
+        }
+      ]
+    },
+    "she-hulk-green-energy-2": {
+      "id": "she-hulk-green-energy-2",
+      "name": "Green Energy",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 4,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "deal_damage_to_adjacent_if_won"
+        }
+      ]
+    },
+    "she-hulk-green-energy-3": {
+      "id": "she-hulk-green-energy-3",
+      "name": "Green Energy",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 4,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "deal_damage_to_adjacent_if_won"
+        }
+      ]
+    },
+    "she-hulk-jennifer-walters-esq-1": {
+      "id": "she-hulk-jennifer-walters-esq-1",
+      "name": "Jennifer Walters, Esq.",
+      "type": "scheme",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 0,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "place_fighter_in_zone"
+        },
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "gain_actions",
+          "value": 1
+        }
+      ]
+    },
+    "she-hulk-jennifer-walters-esq-2": {
+      "id": "she-hulk-jennifer-walters-esq-2",
+      "name": "Jennifer Walters, Esq.",
+      "type": "scheme",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 0,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "place_fighter_in_zone"
+        },
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "gain_actions",
+          "value": 1
+        }
+      ]
+    },
+    "she-hulk-lady-justice-1": {
+      "id": "she-hulk-lady-justice-1",
+      "name": "Lady Justice",
+      "type": "defense",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 0,
+      "boost": 2
+    },
+    "she-hulk-lady-justice-2": {
+      "id": "she-hulk-lady-justice-2",
+      "name": "Lady Justice",
+      "type": "defense",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 0,
+      "boost": 2
+    },
+    "she-hulk-lady-justice-3": {
+      "id": "she-hulk-lady-justice-3",
+      "name": "Lady Justice",
+      "type": "defense",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 0,
+      "boost": 2
+    },
+    "she-hulk-leap-toward-1": {
+      "id": "she-hulk-leap-toward-1",
+      "name": "Leap Toward",
+      "type": "scheme",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 0,
+      "boost": 1
+    },
+    "she-hulk-leap-toward-2": {
+      "id": "she-hulk-leap-toward-2",
+      "name": "Leap Toward",
+      "type": "scheme",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 0,
+      "boost": 1
+    },
+    "she-hulk-legalese-1": {
+      "id": "she-hulk-legalese-1",
+      "name": "Legalese",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "she-hulk-legalese-2": {
+      "id": "she-hulk-legalese-2",
+      "name": "Legalese",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "she-hulk-legalese-3": {
+      "id": "she-hulk-legalese-3",
+      "name": "Legalese",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "she-hulk-nerve-cluster-strike-1": {
+      "id": "she-hulk-nerve-cluster-strike-1",
+      "name": "Nerve Cluster Strike",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 3,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "immediately",
+          "handler": "cannot_leave_if_adjacent"
+        }
+      ]
+    },
+    "she-hulk-nerve-cluster-strike-2": {
+      "id": "she-hulk-nerve-cluster-strike-2",
+      "name": "Nerve Cluster Strike",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 3,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "immediately",
+          "handler": "cannot_leave_if_adjacent"
+        }
+      ]
+    },
+    "she-hulk-nerve-cluster-strike-3": {
+      "id": "she-hulk-nerve-cluster-strike-3",
+      "name": "Nerve Cluster Strike",
+      "type": "versatile",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 3,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "immediately",
+          "handler": "cannot_leave_if_adjacent"
+        }
+      ]
+    },
+    "she-hulk-omega-level-threat-1": {
+      "id": "she-hulk-omega-level-threat-1",
+      "name": "Omega-Level Threat",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 5,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "discard_random_if_damage_threshold",
+          "value": 2,
+          "threshold": 2
+        }
+      ]
+    },
+    "she-hulk-omega-level-threat-2": {
+      "id": "she-hulk-omega-level-threat-2",
+      "name": "Omega-Level Threat",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 5,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "discard_random_if_damage_threshold",
+          "value": 2,
+          "threshold": 2
+        }
+      ]
+    },
+    "she-hulk-sensational-1": {
+      "id": "she-hulk-sensational-1",
+      "name": "Sensational",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 4,
+      "boost": 2
+    },
+    "she-hulk-sensational-2": {
+      "id": "she-hulk-sensational-2",
+      "name": "Sensational",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 4,
+      "boost": 2
+    },
+    "she-hulk-sensational-3": {
+      "id": "she-hulk-sensational-3",
+      "name": "Sensational",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 4,
+      "boost": 2
+    },
+    "she-hulk-the-defense-rests-1": {
+      "id": "she-hulk-the-defense-rests-1",
+      "name": "The Defense Rests",
+      "type": "defense",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "she-hulk-the-defense-rests-2": {
+      "id": "she-hulk-the-defense-rests-2",
+      "name": "The Defense Rests",
+      "type": "defense",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 2,
+      "boost": 2
+    },
+    "she-hulk-the-savage-she-hulk-1": {
+      "id": "she-hulk-the-savage-she-hulk-1",
+      "name": "The Savage She-Hulk",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 3,
+      "boost": 3
+    },
+    "she-hulk-the-savage-she-hulk-2": {
+      "id": "she-hulk-the-savage-she-hulk-2",
+      "name": "The Savage She-Hulk",
+      "type": "attack",
+      "allowedFighters": [
+        "she-hulk"
+      ],
+      "value": 3,
+      "boost": 3
+    },
+    "spider-man-counter-attack-1": {
+      "id": "spider-man-counter-attack-1",
+      "name": "Counter-Attack",
+      "type": "defense",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 1
+    },
+    "spider-man-counter-attack-2": {
+      "id": "spider-man-counter-attack-2",
+      "name": "Counter-Attack",
+      "type": "defense",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 1
+    },
+    "spider-man-counter-attack-3": {
+      "id": "spider-man-counter-attack-3",
+      "name": "Counter-Attack",
+      "type": "defense",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 1
+    },
+    "spider-man-disarming-shot-1": {
+      "id": "spider-man-disarming-shot-1",
+      "name": "Disarming Shot",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "draw_cards_equal_combat_damage"
+        }
+      ]
+    },
+    "spider-man-disarming-shot-2": {
+      "id": "spider-man-disarming-shot-2",
+      "name": "Disarming Shot",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "draw_cards_equal_combat_damage"
+        }
+      ]
+    },
+    "spider-man-friendly-neighborhood-spider-man-1": {
+      "id": "spider-man-friendly-neighborhood-spider-man-1",
+      "name": "Friendly Neighborhood Spider-Man",
+      "type": "scheme",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 0,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "recover_health",
+          "value": 3
+        },
+        {
+          "timing": "resolve",
+          "handler": "place_fighter_in_zone"
+        }
+      ]
+    },
+    "spider-man-friendly-neighborhood-spider-man-2": {
+      "id": "spider-man-friendly-neighborhood-spider-man-2",
+      "name": "Friendly Neighborhood Spider-Man",
+      "type": "scheme",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 0,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "recover_health",
+          "value": 3
+        },
+        {
+          "timing": "resolve",
+          "handler": "place_fighter_in_zone"
+        }
+      ]
+    },
+    "spider-man-momentous-shift-1": {
+      "id": "spider-man-momentous-shift-1",
+      "name": "Momentous Shift",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "value_if_started_elsewhere",
+          "value": 5
+        }
+      ]
+    },
+    "spider-man-momentous-shift-2": {
+      "id": "spider-man-momentous-shift-2",
+      "name": "Momentous Shift",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "value_if_started_elsewhere",
+          "value": 5
+        }
+      ]
+    },
+    "spider-man-momentous-shift-3": {
+      "id": "spider-man-momentous-shift-3",
+      "name": "Momentous Shift",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "value_if_started_elsewhere",
+          "value": 5
+        }
+      ]
+    },
+    "spider-man-right-in-the-face-1": {
+      "id": "spider-man-right-in-the-face-1",
+      "name": "Right In The Face!",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 2
+    },
+    "spider-man-right-in-the-face-2": {
+      "id": "spider-man-right-in-the-face-2",
+      "name": "Right In The Face!",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 2
+    },
+    "spider-man-snark-1": {
+      "id": "spider-man-snark-1",
+      "name": "Snark",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 1
+    },
+    "spider-man-snark-2": {
+      "id": "spider-man-snark-2",
+      "name": "Snark",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 1
+    },
+    "spider-man-spider-sense-tingling-1": {
+      "id": "spider-man-spider-sense-tingling-1",
+      "name": "Spider-Sense Tingling!",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "spider-man-spider-sense-tingling-2": {
+      "id": "spider-man-spider-sense-tingling-2",
+      "name": "Spider-Sense Tingling!",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "spider-man-spider-sense-tingling-3": {
+      "id": "spider-man-spider-sense-tingling-3",
+      "name": "Spider-Sense Tingling!",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 2,
+      "boost": 1
+    },
+    "spider-man-swinging-kick-1": {
+      "id": "spider-man-swinging-kick-1",
+      "name": "Swinging Kick",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 6,
+      "boost": 2
+    },
+    "spider-man-swinging-kick-2": {
+      "id": "spider-man-swinging-kick-2",
+      "name": "Swinging Kick",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 6,
+      "boost": 2
+    },
+    "spider-man-swinging-kick-3": {
+      "id": "spider-man-swinging-kick-3",
+      "name": "Swinging Kick",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 6,
+      "boost": 2
+    },
+    "spider-man-thwip-1": {
+      "id": "spider-man-thwip-1",
+      "name": "Thwip!",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 1
+    },
+    "spider-man-thwip-2": {
+      "id": "spider-man-thwip-2",
+      "name": "Thwip!",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 1
+    },
+    "spider-man-thwip-3": {
+      "id": "spider-man-thwip-3",
+      "name": "Thwip!",
+      "type": "attack",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 4,
+      "boost": 1
+    },
+    "spider-man-wall-crawler-1": {
+      "id": "spider-man-wall-crawler-1",
+      "name": "Wall Crawler",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "place_fighter_in_zone"
+        }
+      ]
+    },
+    "spider-man-wall-crawler-2": {
+      "id": "spider-man-wall-crawler-2",
+      "name": "Wall Crawler",
+      "type": "versatile",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 1,
+      "effects": [
+        {
+          "timing": "after_combat",
+          "handler": "place_fighter_in_zone"
+        }
+      ]
+    },
+    "spider-man-web-shooters-1": {
+      "id": "spider-man-web-shooters-1",
+      "name": "Web Shooters",
+      "type": "defense",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "cap_combat_damage",
+          "value": 2
+        }
+      ]
+    },
+    "spider-man-web-shooters-2": {
+      "id": "spider-man-web-shooters-2",
+      "name": "Web Shooters",
+      "type": "defense",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "cap_combat_damage",
+          "value": 2
+        }
+      ]
+    },
+    "spider-man-web-shooters-3": {
+      "id": "spider-man-web-shooters-3",
+      "name": "Web Shooters",
+      "type": "defense",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 3,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "during_combat",
+          "handler": "cap_combat_damage",
+          "value": 2
+        }
+      ]
+    },
+    "spider-man-with-great-power-1": {
+      "id": "spider-man-with-great-power-1",
+      "name": "With Great Power",
+      "type": "scheme",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 0,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "attack_bonus_this_turn",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "gain_actions",
+          "value": 1
+        }
+      ]
+    },
+    "spider-man-with-great-power-2": {
+      "id": "spider-man-with-great-power-2",
+      "name": "With Great Power",
+      "type": "scheme",
+      "allowedFighters": [
+        "spider-man"
+      ],
+      "value": 0,
+      "boost": 3,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "attack_bonus_this_turn",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 1
+        },
+        {
+          "timing": "resolve",
+          "handler": "gain_actions",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "decks": {
+    "doctor-strange": [
+      "doctor-strange-the-rings-of-raggadorr-1",
+      "doctor-strange-the-rings-of-raggadorr-2",
+      "doctor-strange-the-rings-of-raggadorr-3",
+      "doctor-strange-the-winds-of-watoomb-1",
+      "doctor-strange-the-winds-of-watoomb-2",
+      "doctor-strange-the-winds-of-watoomb-3",
+      "doctor-strange-bolts-of-balthakk-1",
+      "doctor-strange-bolts-of-balthakk-2",
+      "doctor-strange-bolts-of-balthakk-3",
+      "doctor-strange-bolts-of-balthakk-4",
+      "doctor-strange-seven-suns-of-cinnibus-1",
+      "doctor-strange-seven-suns-of-cinnibus-2",
+      "doctor-strange-seven-suns-of-cinnibus-3",
+      "doctor-strange-cloak-of-levitation-1",
+      "doctor-strange-cloak-of-levitation-2",
+      "doctor-strange-steadfast-disciple-1",
+      "doctor-strange-steadfast-disciple-2",
+      "doctor-strange-steadfast-disciple-3",
+      "doctor-strange-master-of-kamar-taj-1",
+      "doctor-strange-master-of-kamar-taj-2",
+      "doctor-strange-master-of-kamar-taj-3",
+      "doctor-strange-feint-1",
+      "doctor-strange-feint-2",
+      "doctor-strange-the-mists-of-munnopor-1",
+      "doctor-strange-the-mists-of-munnopor-2",
+      "doctor-strange-the-mists-of-munnopor-3",
+      "doctor-strange-eye-of-agamotto-1",
+      "doctor-strange-eye-of-agamotto-2",
+      "doctor-strange-no-really-im-a-doctor-1",
+      "doctor-strange-no-really-im-a-doctor-2"
+    ],
+    "she-hulk": [
+      "she-hulk-omega-level-threat-1",
+      "she-hulk-omega-level-threat-2",
+      "she-hulk-sensational-1",
+      "she-hulk-sensational-2",
+      "she-hulk-sensational-3",
+      "she-hulk-the-savage-she-hulk-1",
+      "she-hulk-the-savage-she-hulk-2",
+      "she-hulk-green-energy-1",
+      "she-hulk-green-energy-2",
+      "she-hulk-green-energy-3",
+      "she-hulk-nerve-cluster-strike-1",
+      "she-hulk-nerve-cluster-strike-2",
+      "she-hulk-nerve-cluster-strike-3",
+      "she-hulk-legalese-1",
+      "she-hulk-legalese-2",
+      "she-hulk-legalese-3",
+      "she-hulk-cease-and-desist-1",
+      "she-hulk-cease-and-desist-2",
+      "she-hulk-cease-and-desist-3",
+      "she-hulk-the-defense-rests-1",
+      "she-hulk-the-defense-rests-2",
+      "she-hulk-lady-justice-1",
+      "she-hulk-lady-justice-2",
+      "she-hulk-lady-justice-3",
+      "she-hulk-double-jeopardy-1",
+      "she-hulk-double-jeopardy-2",
+      "she-hulk-jennifer-walters-esq-1",
+      "she-hulk-jennifer-walters-esq-2",
+      "she-hulk-leap-toward-1",
+      "she-hulk-leap-toward-2"
+    ],
+    "spider-man": [
+      "spider-man-swinging-kick-1",
+      "spider-man-swinging-kick-2",
+      "spider-man-swinging-kick-3",
+      "spider-man-disarming-shot-1",
+      "spider-man-disarming-shot-2",
+      "spider-man-thwip-1",
+      "spider-man-thwip-2",
+      "spider-man-thwip-3",
+      "spider-man-right-in-the-face-1",
+      "spider-man-right-in-the-face-2",
+      "spider-man-momentous-shift-1",
+      "spider-man-momentous-shift-2",
+      "spider-man-momentous-shift-3",
+      "spider-man-wall-crawler-1",
+      "spider-man-wall-crawler-2",
+      "spider-man-snark-1",
+      "spider-man-snark-2",
+      "spider-man-spider-sense-tingling-1",
+      "spider-man-spider-sense-tingling-2",
+      "spider-man-spider-sense-tingling-3",
+      "spider-man-counter-attack-1",
+      "spider-man-counter-attack-2",
+      "spider-man-counter-attack-3",
+      "spider-man-web-shooters-1",
+      "spider-man-web-shooters-2",
+      "spider-man-web-shooters-3",
+      "spider-man-friendly-neighborhood-spider-man-1",
+      "spider-man-friendly-neighborhood-spider-man-2",
+      "spider-man-with-great-power-1",
+      "spider-man-with-great-power-2"
+    ]
+  },
+  "battlefields": {
+    "demo-sanctum": {
+      "id": "demo-sanctum",
+      "name": "Demo Sanctum",
+      "startingSpaces": [
+        "s1",
+        "s3"
+      ],
+      "spaces": {
+        "s1": {
+          "id": "s1",
+          "zones": [
+            "red"
+          ],
+          "adjacent": [
+            "s2"
+          ]
+        },
+        "s2": {
+          "id": "s2",
+          "zones": [
+            "red"
+          ],
+          "adjacent": [
+            "s1",
+            "s3",
+            "s5"
+          ]
+        },
+        "s3": {
+          "id": "s3",
+          "zones": [
+            "red"
+          ],
+          "adjacent": [
+            "s2",
+            "s4"
+          ]
+        },
+        "s4": {
+          "id": "s4",
+          "zones": [
+            "blue"
+          ],
+          "adjacent": [
+            "s3",
+            "s5"
+          ]
+        },
+        "s5": {
+          "id": "s5",
+          "zones": [
+            "blue"
+          ],
+          "adjacent": [
+            "s2",
+            "s4",
+            "s6"
+          ]
+        },
+        "s6": {
+          "id": "s6",
+          "zones": [
+            "blue"
+          ],
+          "adjacent": [
+            "s5"
+          ]
+        }
+      }
+    }
+  }
+}

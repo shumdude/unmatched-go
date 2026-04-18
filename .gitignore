@@ -21,3 +21,4 @@ md-bank/
 # scrape-heroes output artifacts
 /heroes.json
 /cmd/scrape-heroes/out/
+/cmd/github-mcp/bin/

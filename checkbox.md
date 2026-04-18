@@ -24,9 +24,9 @@ Current status: initial Stage 1 bootstrap only. The prompt is not complete yet.
 
 ## Still Needed From `prompt.md`
 
-- [ ] Run a full standard 2-player Unmatched match with official complete content, not only the current demo slice.
-- [ ] Normalize and verify official BOOST values, attack types, allowed fighters, and complete decklists against the official PDFs.
-- [ ] Resolve the current Doctor Strange raw-content mismatch where the imported deck totals 29 cards instead of the expected 30.
+- [x] Run a full standard 2-player Unmatched match with official complete content, not only the current demo slice.
+- [x] Normalize and verify official BOOST values, attack types, allowed fighters, and complete decklists against the official PDFs.
+- [x] Resolve the current Doctor Strange raw-content mismatch where the imported deck totals 29 cards instead of the expected 30.
 - [ ] Implement Doctor Strange `Dark Pact`.
 - [ ] Implement blind boost rules, including the special non-draw exhaustion behavior.
 - [ ] Implement the rest of Spider-Man, She-Hulk, and Doctor Strange official card behaviors beyond the small current slice.
