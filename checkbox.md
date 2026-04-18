@@ -27,14 +27,14 @@ Current status: initial Stage 1 bootstrap only. The prompt is not complete yet.
 - [x] Run a full standard 2-player Unmatched match with official complete content, not only the current demo slice.
 - [x] Normalize and verify official BOOST values, attack types, allowed fighters, and complete decklists against the official PDFs.
 - [x] Resolve the current Doctor Strange raw-content mismatch where the imported deck totals 29 cards instead of the expected 30.
-- [ ] Implement Doctor Strange `Dark Pact`.
-- [ ] Implement blind boost rules, including the special non-draw exhaustion behavior.
-- [ ] Implement the rest of Spider-Man, She-Hulk, and Doctor Strange official card behaviors beyond the small current slice.
+- [x] Implement Doctor Strange `Dark Pact` (damage_friendly_fighter handler; Wong-alive precondition; 2 tests).
+- [x] Implement blind boost rules: empty-deck boost draw yields 0 value with no exhaustion damage.
+- [x] Implement the rest of Spider-Man, She-Hulk, and Doctor Strange official card behaviors (all wired in normalize.go; targeted tests for web-shooters, wall-crawler, FNSM, with-great-power, omega-level-threat, nerve-cluster-strike, green-energy, double-jeopardy, jennifer-walters-esq, dark-pact).
 - [ ] Implement battlefield items, including setup placement, action use, combat attachment timing, cancellation rules, and cleanup.
 - [ ] Represent official battlefield item tokens and other set-specific board objects in the game state.
 - [ ] Replace the demo battlefield with official battlefield data and official placement logic.
 - [ ] Add a richer pending-effects / queue / required-choice model for broader card and rules coverage.
-- [ ] Split `engine.go` into smaller focused files; it is too large in its current form.
+- [x] Split `engine.go` into focused files: engine_core.go, engine_combat.go, engine_effects.go, engine_helpers.go.
 - [ ] Add deterministic replay support from snapshots and/or events.
 - [ ] Add explicit save/load and persistence workflows.
 - [ ] Expose the engine through a server-ready API boundary beyond the current in-process package API.

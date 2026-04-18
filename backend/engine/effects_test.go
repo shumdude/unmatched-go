@@ -460,3 +460,269 @@ func TestDealDamageToAdjacentIfWon(t *testing.T) {
 		t.Errorf("Spider-Man health after Green Energy = %d, want %d (combat 4 + adjacent 1)", got, want)
 	}
 }
+
+// --- helpers for new tests ---
+
+// newDSMatch creates a deterministic match: Doctor Strange (p1, s1) vs She-Hulk (p2, s3).
+func newDSMatch(t *testing.T) (*engine.Engine, engine.MatchState) {
+	t.Helper()
+	e := newBBEngine(t)
+	state, err := e.CreateMatch(engine.CreateMatchRequest{
+		MatchID:           "ds-test",
+		BattlefieldID:     "demo-sanctum",
+		Seed:              1,
+		PreserveDeckOrder: true,
+		Players: []engine.MatchPlayerSetup{
+			{ID: "p1", HeroID: "doctor-strange"},
+			{ID: "p2", HeroID: "she-hulk"},
+		},
+	})
+	if err != nil {
+		t.Fatalf("CreateMatch (DS match) error = %v", err)
+	}
+	return e, state
+}
+
+// forceCardInHand injects cardID directly into playerID's hand.
+// Unlike putCardInHand, this does not require the card to be in the deck —
+// useful for cards like Dark Pact that live in the catalog but not the deck.
+func forceCardInHand(t *testing.T, state *engine.MatchState, playerID, cardID string) {
+	t.Helper()
+	p := state.Players[playerID]
+	p.Hand = append(p.Hand, cardID)
+	state.Players[playerID] = p
+}
+
+// skipToP2Turn burns p1's two actions with empty maneuvers and declines
+// She-Hulk's start-turn ability, returning state ready for p2's main phase.
+func skipToP2Turn(t *testing.T, e *engine.Engine, state engine.MatchState) engine.MatchState {
+	t.Helper()
+	var err error
+	state, err = e.SubmitAction(state, "p1", engine.PlayerAction{Kind: engine.ActionKindManeuver})
+	if err != nil {
+		t.Fatalf("skipToP2Turn: p1 maneuver 1 error = %v", err)
+	}
+	state, err = e.SubmitAction(state, "p1", engine.PlayerAction{Kind: engine.ActionKindManeuver})
+	if err != nil {
+		t.Fatalf("skipToP2Turn: p1 maneuver 2 error = %v", err)
+	}
+	state, err = e.SubmitAction(state, "p2", engine.PlayerAction{Kind: engine.ActionKindStartTurnAbility, Decline: true})
+	if err != nil {
+		t.Fatalf("skipToP2Turn: She-Hulk start-turn decline error = %v", err)
+	}
+	return state
+}
+
+// --- blind boost ---
+
+func TestBlindBoostEmptyDeckNoExhaustion(t *testing.T) {
+	e, state := newBBMatch(t)
+	// Drain Spider-Man's deck so the maneuver boost draw hits empty.
+	p := state.Players["p1"]
+	p.Deck = nil
+	state.Players["p1"] = p
+
+	spiderHP := state.Fighters["p1-hero"].Health
+
+	var err error
+	state, err = e.SubmitAction(state, "p1", engine.PlayerAction{Kind: engine.ActionKindManeuver})
+	if err != nil {
+		t.Fatalf("maneuver on empty deck error = %v", err)
+	}
+	// No exhaustion damage — boost draw from empty deck is a no-op.
+	if got := state.Fighters["p1-hero"].Health; got != spiderHP {
+		t.Errorf("Spider-Man HP after empty-deck maneuver = %d, want %d (no exhaustion)", got, spiderHP)
+	}
+}
+
+// --- Doctor Strange Dark Pact ---
+
+func TestDarkPactDamagesWongAndDrawsCards(t *testing.T) {
+	e, state := newDSMatch(t)
+	// Dark Pact is in the catalog but not in the DS deck — inject directly.
+	forceCardInHand(t, &state, "p1", "doctor-strange-dark-pact-1")
+
+	wongBefore := state.Fighters["p1-wong"].Health  // 6
+	handBefore := len(state.Players["p1"].Hand)      // 5 setup + 1 injected = 6
+
+	var err error
+	state, err = e.SubmitAction(state, "p1", engine.PlayerAction{
+		Kind:      engine.ActionKindScheme,
+		FighterID: "p1-hero",
+		CardID:    "doctor-strange-dark-pact-1",
+	})
+	if err != nil {
+		t.Fatalf("Dark Pact scheme error = %v", err)
+	}
+	// Wong takes 2 damage: 6 → 4.
+	if got, want := state.Fighters["p1-wong"].Health, wongBefore-2; got != want {
+		t.Errorf("Wong health after Dark Pact = %d, want %d", got, want)
+	}
+	// Doctor Strange draws 3 cards: hand was 6, played 1, drew 3 → 8.
+	if got, want := len(state.Players["p1"].Hand), handBefore-1+3; got != want {
+		t.Errorf("Doctor Strange hand size after Dark Pact = %d, want %d", got, want)
+	}
+}
+
+func TestDarkPactFailsWhenWongDefeated(t *testing.T) {
+	e, state := newDSMatch(t)
+	// Defeat Wong directly.
+	wong := state.Fighters["p1-wong"]
+	wong.Health = 0
+	wong.Defeated = true
+	wong.Position = ""
+	state.Fighters["p1-wong"] = wong
+
+	forceCardInHand(t, &state, "p1", "doctor-strange-dark-pact-1")
+
+	_, err := e.SubmitAction(state, "p1", engine.PlayerAction{
+		Kind:      engine.ActionKindScheme,
+		FighterID: "p1-hero",
+		CardID:    "doctor-strange-dark-pact-1",
+	})
+	if err == nil {
+		t.Fatal("expected error playing Dark Pact with Wong defeated, got nil")
+	}
+}
+
+// --- web-shooters (BB catalog) ---
+
+func TestWebShootersBBCapFires(t *testing.T) {
+	e, state := newBBMatch(t)
+	// Place Spider-Man adjacent to She-Hulk.
+	f := state.Fighters["p1-hero"]
+	f.Position = "s2"
+	state.Fighters["p1-hero"] = f
+	state.Turn.StartOfTurnPositions["p1-hero"] = "s2"
+
+	state = skipToP2Turn(t, e, state)
+
+	// Manually add +1 attack bonus so omega-level-threat (5) becomes 6:
+	// cap_combat_damage: 6 - 3(web-shooters) = 3 > cap=2 → fires, damage = 2.
+	state.Turn.AttackBonuses["p2-hero"] = 1
+
+	// omega-level-threat-1 is She-Hulk's setup draw (deck index 0) — already in hand.
+	putCardInHand(t, &state, "p1", "spider-man-web-shooters-1")
+	spiderHPBefore := state.Fighters["p1-hero"].Health
+
+	var err error
+	state, err = e.SubmitAction(state, "p2", engine.PlayerAction{
+		Kind:            engine.ActionKindAttack,
+		FighterID:       "p2-hero",
+		CardID:          "she-hulk-omega-level-threat-1",
+		TargetFighterID: "p1-hero",
+	})
+	if err != nil {
+		t.Fatalf("attack error = %v", err)
+	}
+	state, err = e.SubmitAction(state, "p1", engine.PlayerAction{
+		Kind:   engine.ActionKindDefend,
+		CardID: "spider-man-web-shooters-1",
+	})
+	if err != nil {
+		t.Fatalf("defense error = %v", err)
+	}
+	// Attack = 5+1=6, defense = 3, uncapped = 3, capped to 2.
+	if got, want := state.Fighters["p1-hero"].Health, spiderHPBefore-2; got != want {
+		t.Errorf("Spider-Man HP after web-shooters cap = %d, want %d (cap=2)", got, want)
+	}
+}
+
+// --- She-Hulk: omega-level-threat ---
+
+func TestOmegaLevelThreatDiscardsFromOpponentHand(t *testing.T) {
+	e, state := newBBMatch(t)
+	// Place Spider-Man adjacent to She-Hulk for the melee attack.
+	f := state.Fighters["p1-hero"]
+	f.Position = "s2"
+	state.Fighters["p1-hero"] = f
+	state.Turn.StartOfTurnPositions["p1-hero"] = "s2"
+
+	state = skipToP2Turn(t, e, state)
+	// After 2 Spider-Man maneuvers Spider-Man has 7 cards in hand.
+	// omega-level-threat-1 is She-Hulk's first setup draw — already in hand.
+
+	spiderHandBefore := len(state.Players["p1"].Hand)
+
+	var err error
+	state, err = e.SubmitAction(state, "p2", engine.PlayerAction{
+		Kind:            engine.ActionKindAttack,
+		FighterID:       "p2-hero",
+		CardID:          "she-hulk-omega-level-threat-1",
+		TargetFighterID: "p1-hero",
+	})
+	if err != nil {
+		t.Fatalf("attack error = %v", err)
+	}
+	state, err = e.SubmitAction(state, "p1", engine.PlayerAction{Kind: engine.ActionKindDefend, Decline: true})
+	if err != nil {
+		t.Fatalf("defense error = %v", err)
+	}
+	// Combat damage = 5-0 = 5 ≥ threshold=2; discard 2 random from Spider-Man.
+	if got, want := len(state.Players["p1"].Hand), spiderHandBefore-2; got != want {
+		t.Errorf("Spider-Man hand after Omega-Level Threat = %d, want %d (2 discarded)", got, want)
+	}
+}
+
+// --- She-Hulk: double-jeopardy ---
+
+func TestDoubleJeopardyDrawsAndRecoversHealth(t *testing.T) {
+	e, state := newBBMatch(t)
+	// Wound She-Hulk so the recovery is visible.
+	shf := state.Fighters["p2-hero"]
+	shf.Health = 15
+	state.Fighters["p2-hero"] = shf
+
+	state = skipToP2Turn(t, e, state)
+
+	putCardInHand(t, &state, "p2", "she-hulk-double-jeopardy-1")
+	handBefore := len(state.Players["p2"].Hand) // 5 setup + 1 injected = 6
+
+	var err error
+	state, err = e.SubmitAction(state, "p2", engine.PlayerAction{
+		Kind:      engine.ActionKindScheme,
+		FighterID: "p2-hero",
+		CardID:    "she-hulk-double-jeopardy-1",
+	})
+	if err != nil {
+		t.Fatalf("Double Jeopardy scheme error = %v", err)
+	}
+	// She-Hulk draws 2: 6 - 1(played) + 2(drawn) = 7.
+	if got, want := len(state.Players["p2"].Hand), handBefore-1+2; got != want {
+		t.Errorf("She-Hulk hand after Double Jeopardy = %d, want %d", got, want)
+	}
+	// She-Hulk recovers 2 health: 15 + 2 = 17.
+	if got, want := state.Fighters["p2-hero"].Health, 17; got != want {
+		t.Errorf("She-Hulk HP after Double Jeopardy = %d, want %d", got, want)
+	}
+}
+
+// --- She-Hulk: jennifer-walters-esq ---
+
+func TestJenniferWaltersEsqEffect(t *testing.T) {
+	e, state := newBBMatch(t)
+	state = skipToP2Turn(t, e, state)
+
+	// She-Hulk is at s3 (zone "red"). Place her at s2 (also "red", unoccupied).
+	putCardInHand(t, &state, "p2", "she-hulk-jennifer-walters-esq-1")
+	actionsBefore := state.Turn.ActionsRemaining // 2
+
+	var err error
+	state, err = e.SubmitAction(state, "p2", engine.PlayerAction{
+		Kind:              engine.ActionKindScheme,
+		FighterID:         "p2-hero",
+		CardID:            "she-hulk-jennifer-walters-esq-1",
+		PostCombatSpaceID: "s2",
+	})
+	if err != nil {
+		t.Fatalf("Jennifer Walters Esq scheme error = %v", err)
+	}
+	// She-Hulk placed at s2.
+	if got, want := state.Fighters["p2-hero"].Position, "s2"; got != want {
+		t.Errorf("She-Hulk position after JWE = %s, want %s", got, want)
+	}
+	// She-Hulk gains 1 action: 2-1(scheme)+1(effect) = 2 remaining.
+	if got, want := state.Turn.ActionsRemaining, actionsBefore; got != want {
+		t.Errorf("She-Hulk actions after JWE = %d, want %d", got, want)
+	}
+}

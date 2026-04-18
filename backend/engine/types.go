@@ -93,6 +93,7 @@ type EffectDefinition struct {
 	Handler   string       `json:"handler"`
 	Value     int          `json:"value,omitempty"`
 	Threshold int          `json:"threshold,omitempty"`
+	FighterID string       `json:"fighterId,omitempty"`
 }
 
 type BattlefieldDefinition struct {

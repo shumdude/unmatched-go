@@ -1165,6 +1165,52 @@
           "value": 1
         }
       ]
+    },
+    "doctor-strange-dark-pact-1": {
+      "id": "doctor-strange-dark-pact-1",
+      "name": "Dark Pact",
+      "type": "scheme",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 0,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "damage_friendly_fighter",
+          "value": 2,
+          "fighterId": "wong"
+        },
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 3
+        }
+      ]
+    },
+    "doctor-strange-dark-pact-2": {
+      "id": "doctor-strange-dark-pact-2",
+      "name": "Dark Pact",
+      "type": "scheme",
+      "allowedFighters": [
+        "doctor-strange"
+      ],
+      "value": 0,
+      "boost": 2,
+      "effects": [
+        {
+          "timing": "resolve",
+          "handler": "damage_friendly_fighter",
+          "value": 2,
+          "fighterId": "wong"
+        },
+        {
+          "timing": "resolve",
+          "handler": "draw_cards",
+          "value": 3
+        }
+      ]
     }
   },
   "decks": {

@@ -343,6 +343,14 @@ func cardEffects(heroID, slug string) []engine.EffectDefinition {
 			{Timing: engine.EffectTimingResolve, Handler: "gain_actions", Value: 1},
 		}
 
+	// Doctor Strange
+	case "doctor-strange/dark-pact":
+		// Scheme: deal 2 damage to Wong (friendly sidekick), then draw 3 cards.
+		return []engine.EffectDefinition{
+			{Timing: engine.EffectTimingResolve, Handler: "damage_friendly_fighter", Value: 2, FighterID: "wong"},
+			{Timing: engine.EffectTimingResolve, Handler: "draw_cards", Value: 3},
+		}
+
 	// She-Hulk
 	case "she-hulk/omega-level-threat":
 		// After combat: If ≥2 combat damage, opponent discards 2 random cards.
